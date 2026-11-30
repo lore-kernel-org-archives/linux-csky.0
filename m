@@ -1,101 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795925132;
-	b=rIYvRdW+h06EFPi7HpzLlxDVVMEeU8W4InQaGLf+RrxPuS8bPFU1r62R8Ue03kxRAFpM
-	 vxhV0o8zM81fDr2taXOIraYSHAqj7MXktvVZbt3S9sPqpiyw8qA97fw2QH0KUHqdfrl6J
-	 HWCzkLBZ6JWfcb/2qqS2S/DaD9BgS4nBbgKCbNr4apeyBB3r2xjS73Aaia0IWLNQL+j5D
-	 o3Ohff0fyGEP5Gcem1BcEc4wgC6PLnvb1MRzkjrwS9ebgNuz6QoGfFu7WD2J8J81VTFQ+
-	 K1vuh/8AJ7iIFdJdVGel/HNjG7MFix2wPmZnx8AcJwTAYUvjSMEpgFNxr6KUrxmur3Q==
+	t=1796002011;
+	b=Cs+uaeWbAu37+mcuGxJKAXx9Vb5X0B6hOKdqwu2Vk7bGR7aG5l51l3l0wIq6X/PadHG5
+	 ryoKHg8xkJar+ucDU+HyiMRTKLxNEiu3IVg6mXkDFfWebHTrNajhtNQGAb6Ng7zS26iO2
+	 rOqVhRB1GYBkUhiNAiSimXEDfqsIg0aaztV/J1ePKyoHzt/V/oU7U09OdaR/rUPynt+uc
+	 sFRzdzzpMsZ0CsmZWfDSTOsCtQdD0fNBdAZnnGYuNRd45Qiwmo6oEOYEWFoGwUctlS0qL
+	 jvB5rmQBTYAcqg3fs4Wsb9RIOow4ts23p/1G1W406FzpILnIlEiIdH5wA3xGgiGVFNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795925132;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZLaeAY/Jg+l85MUcHco0sUqWjnaU2xfdYBMY7rEEAbM=;
-	b=V6GUSDEdOKp/FbPbp/tPY4/3Aft3CMe6ZRnW6fydehwM5AcpbwMU+SFP2/Rf0mlBwQDX
-	 jDraNyVyZdt59RzX10xX69CKDfb7AiiIbhtQJIvsiNZgMrF2S1+ZWfW2Fr2hbdHjM8NZn
-	 9Mk1dnvp7Wr1nmyOrvCb35Ehgwt2kTG8ri/+ya6+hfA1g10jZUwWZfH+dclcq5Qca9kd7
-	 DHrfPlaHj6rOVW9clbcaQMon1i9M/6/9Y3LnssRAtSZk4h6lsYGZzf47YURnojkUZDNkS
-	 regSuxiUUXORZfSxbJbsR+JgimGauRuoTNjV3DSgtfYBRG8zEt7I61l7vHn4YVou4kw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796002011;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=nu0JjaMUNddHT8QpzlNxBu7dAinaiWuk8AB2sKp6zLA=;
+	b=OfYONZOiVpBd4FiOXPF+Z0GLorTwSDhPURLNlAjOPV/dRCG7YFpL3Wv5pfg9giHAqhMa
+	 HdMycB3tpPS8YIyYxu+7UYxXLhSA4lCtzNlbWSt5luD/0BKLIha7Plz5A+Ida+GI44AEJ
+	 KQKU0/3AXu+Q9FuFK0GXe/ElciNXyAAPcfd5itbDt8siKl4z87F8v0DC1zCIP2fri169x
+	 2eJLbN34L5SbT3HvUkebn5YLRmmxQLfbiE9oIQfDmYMWePo1R3DPk6odkaIP/3uXzGiXT
+	 xj8mhxIkS/0T6jcb2yIzJkq6xyyemMcEnjgfR2FDJNn3Kkwqp+RPU7Ekz9Nol8ESyYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ya7K1taL;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hPjGyXRM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ED8A606A324
-	for <linux-csky@vger.kernel.org>; Sun, 29 Nov 2026 04:05:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ED8A606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DB35606A327
+	for <linux-csky@vger.kernel.org>; Mon, 30 Nov 2026 01:26:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ya7K1taL
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f07a960666so69941935ad.1
-        for <linux-csky@vger.kernel.org>; Sat, 28 Nov 2026 20:05:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795925132; x=1796529932; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ZLaeAY/Jg+l85MUcHco0sUqWjnaU2xfdYBMY7rEEAbM=;
-        b=Ya7K1taLrMJQplaTqsGGcKPGjwdulhIJ86Gie4hbyB5hHCZgKBzq3FS9YqIX9Shmli
-         gOhgm6bLEosX0VG+x4P+SGsm/fvrCm7yUV0z4M0v9yf3UuMmDXUcs3RQrLKJx5+x5REt
-         lBNyNXha2ososWG9ysyMOygncR8T/15kQGo/I7NWK+DIXzNbEUje8Zcl6RuXU5ZhjCHM
-         UCFQqheIKxXccvaJ4tz0EasNFiHZxMhInRkj1BDViC07ZZtZdkye/p6F5Tc1jnFTYjlG
-         VBAzsAR8/rimuEmA30N6L2urtQ6A9mT+9dfT02XU85UgtGqMPy1nDkY/WjlewXBkQwKT
-         EKNA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795925132; x=1796529932;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZLaeAY/Jg+l85MUcHco0sUqWjnaU2xfdYBMY7rEEAbM=;
-        b=DiTCqIvQE5T3ZVhs8Wi1sTeWdWNW2T4Gf6x9WULBAa3ukSis4MWYmJ67/vr1mBx7cC
-         hTgLHmihL8u1Fb9x/9OLSLgok2gV4OLysvv/KBFG2yIC7Ugg1nrk7R43TLMqkJW/yjF0
-         WEe9cQengbXN0+ihmG2ZnXR1jD8pOPKGWiJYIVTVUOUP9h2krQAfifIw0xrdgQ3Ip8qu
-         EEdkWKN5ewSqBRJPhGWV7XInV05BATHZIwhdEZ4gs83p9jXMjm1WZgq8JQ6k9G0hEXK6
-         5KbbsroIS3tP2CXkRE6R+hAjve9wfQMQBnqNdMt5ocii0eBMI6xARjRZ9mV7U4tE9oVv
-         5PoQ==
-X-Forwarded-Encrypted: i=1; AL+hErGXDYV/aKqwTdgSsBWtQ7tENYH+fS2OuVG/PJQslB/eO1+yuSxdoenFNJbCp+haNDCPU+pl85T5vq3I@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Nc/87H3gSkjJVU4BSexI+tm/JwtFHcG3k9I+RQQwDCwcrEHHV
-	Bo87pJ+ypmtWOy7KNHnCyN/cbkUsxt78I2dYAz2clbZld6YvOKE2lQdv
-X-Gm-Gg: AZFdTZea47QnBx9S/XSFsSJUNwTDG9BDE8HLyqAJ4ieHHuKKGbzNcJ6MgB0ZehVywgx
-	BXXE7+33KjIGdMSMpvdjj8AAGXNrkBXOXnEQ+m6KgxrGfpIi9u0WoqsIiMhqD9hHPXxh4U2cvdj
-	5FQdUGdwC7aRumjFmrD7m1uIHeyFTwUJpt/JOts5SrgYSxY7LGY9Ool0/JNeeNG6zzdhP/CxG0g
-	r8aDRCMCfxfPbYONy2adzvM8BLyL0L0DjuzEhcg8uYqiYx6TfQasU637lWdLxeLcUwxvkF7Cq0+
-	LYoUQcMGVDZmyYfyfZc+MBA5vncZPFMcR04bSjERBzS+0JPepDrjmRysUi67lof6cdbjPTairl3
-	eKO7HvdOaJx6i8Xy5sS8a+hpdgBxnB7fOa2RCD3Kv2ZFoH6x1RLNkRpuHTlNOmtJPTtdfk0XiqI
-	7dNARGlQv1WVL3Lmls3v0UBy57rHQRHASWeIzxnCXE7DsXWqdoL/go10gwnUXjtgBP/L79PSEqs
-	A97NsVVSCsif//X7tqugACFfaIgKSFlis3dEF1xvuWifboOuYaAcYxyUTe7Ps1uODPMCx+NqPJi
-	Mw6pVuETwegtt3VDxjpPll46Kys=
-X-Received: by 2002:a17:903:37cc:b0:2f0:4ebf:84e3 with SMTP id d9443c01a7336-2f04ebf86e9mr267547765ad.60.1795925131753;
-        Sat, 28 Nov 2026 20:05:31 -0800 (PST)
-Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c2ad2sm144401435ad.16.2026.11.28.20.05.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 20:05:31 -0800 (PST)
-Date: Sun, 29 Nov 2026 12:05:19 +0800
-From: Inochi Amaoto <inochiama@gmail.com>
-To: "GUO Ren (XuanTie)" <guoren@kernel.org>, 
-	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Inochi Amaoto <inochiama@outlook.com>, Inochi Amaoto <inochiama@gmail.com>, 
-	Samuel Holland <samuel.holland@sifive.com>, Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
-	Chen Wang <chen.wang@linux.dev>
-Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-csky@vger.kernel.org
-Subject: Re: [PATCH 3/3] irqchip/aclint-sswi: Add csky,c900-aclint-sswi
- support
-Message-ID: <awuke71vXaYqRWnp@inochi.infowork>
-References: <20261129-sswi-v1-0-003d9b8b9588@kernel.org>
- <20261129-sswi-v1-3-003d9b8b9588@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hPjGyXRM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F03E1F0089C
+	for <linux-csky@vger.kernel.org>; Mon, 30 Nov 2026 01:26:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796002011;
+	bh=nu0JjaMUNddHT8QpzlNxBu7dAinaiWuk8AB2sKp6zLA=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=hPjGyXRMtmuXcDFzUqoUi2qnNEaeg5sHmK6xh5jNullob2LyxIqsDU8Mf5Lp1Lz5T
+	 BBGTroGBfsOiaH+omYiCkAW56GXQULZ6z6tT4TR/8YvwZyjR4mdCcDyGmc14mfEkVH
+	 jdxpGs43UtWwnZDkM2+m+kFAIP8c0Obm7Xy4rGOYJZbfc1M1QH8jiXhqGVTDwnJ2t5
+	 /qX5Af8LnKrpFw26WeW3jBJBLT5/TLQQC0K9iYzLRBY7GpjVfEQ1pucNeea0C7B5Y1
+	 lhGYZd5QonU9pFAAwqHWAnWkY+eqshR3LXG/5fyjRDF+RqiQ6mJ6YNoqioPc4WxJys
+	 8O+7M66eyTiaA==
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so6120846f8f.0
+        for <linux-csky@vger.kernel.org>; Sun, 29 Nov 2026 17:26:51 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFmlq9keo5O167adAcop2TzEUkkZZt7aMLAVHJSJmyxD8cBxd6lJhRc7L1ntWFDYN8jo3DtlDlFeAGD@vger.kernel.org
+X-Gm-Message-State: APuU4Z8sx124u4cn3wci6vyJDBUNDwt5hRy6IDoxQ9uK4SxAsKomJQcC
+	ZVBUJodu1ACI30z65u4sEyP6Z+tT9v5as6SG2WPTIpUM9XKLeC/xOnNS4/3M97XHrjvm9MZnj2i
+	Oa1EQJZIH5WQuOJ0oru4Dh/aKHo4KbKM=
+X-Received: by 2002:a05:6000:1acc:b0:4a7:a8f:5297 with SMTP id
+ ffacd0b85a97d-4aa57b91bbcmr69171071f8f.19.1796002009747; Sun, 29 Nov 2026
+ 17:26:49 -0800 (PST)
 X-Mailing-List: linux-csky@vger.kernel.org
 List-Id: <linux-csky.vger.kernel.org>
 List-Post: <mailto:linux-csky@vger.kernel.org>
@@ -105,35 +59,119 @@ List-Unsubscribe: <mailto:linux-csky+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-csky+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129-sswi-v1-3-003d9b8b9588@kernel.org>
+References: <20261129-sswi-v1-0-003d9b8b9588@kernel.org> <20261129-sswi-v1-2-003d9b8b9588@kernel.org>
+ <awujpqBwzap2_nF4@inochi.infowork>
+In-Reply-To: <awujpqBwzap2_nF4@inochi.infowork>
+From: Guo Ren <guoren@kernel.org>
+Date: Mon, 30 Nov 2026 09:26:37 +0800
+X-Gmail-Original-Message-ID: <CAJF2gTQLnAkxB5nGn+69ZqqphCVgnRdofa99agonKWdkVs6nRw@mail.gmail.com>
+X-Gm-Features: Aa3M54pw_DpPju80yBKh4i6c_Psld7S8kWqatkhCE7ZVNIpvlTUQeD_fRX1UT-g
+Message-ID: <CAJF2gTQLnAkxB5nGn+69ZqqphCVgnRdofa99agonKWdkVs6nRw@mail.gmail.com>
+Subject: Re: [PATCH 2/3] dt-bindings: interrupt-controller: Add
+ csky,c900-aclint-sswi compatible
+To: Inochi Amaoto <inochiama@gmail.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Inochi Amaoto <inochiama@outlook.com>, Samuel Holland <samuel.holland@sifive.com>, 
+	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, Chen Wang <chen.wang@linux.dev>, 
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-csky@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, Nov 29, 2026 at 03:25:22AM +0000, GUO Ren (XuanTie) wrote:
-> Add a match entry for the "csky,c900-aclint-sswi" compatible of the
-> XuanTie C9XX SSWI device. It is identical to the device matched by
-> the deprecated "thead,c900-aclint-sswi" compatible, so use the
-> generic probe.
-> 
-> Signed-off-by: GUO Ren (XuanTie) <guoren@kernel.org>
-> ---
->  drivers/irqchip/irq-aclint-sswi.c | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/irqchip/irq-aclint-sswi.c b/drivers/irqchip/irq-aclint-sswi.c
-> index f48f042dccdf..9dc2b31f880c 100644
-> --- a/drivers/irqchip/irq-aclint-sswi.c
-> +++ b/drivers/irqchip/irq-aclint-sswi.c
-> @@ -181,3 +181,4 @@ IRQCHIP_DECLARE(mips_p8700_sswi, "mips,p8700-aclint-sswi", generic_aclint_sswi_e
->  IRQCHIP_DECLARE(nuclei_ux900_sswi, "nuclei,ux900-aclint-sswi", generic_aclint_sswi_early_probe);
->  IRQCHIP_DECLARE(spacemit_k3_sswi, "spacemit,k3-aclint-sswi", generic_aclint_sswi_early_probe);
->  IRQCHIP_DECLARE(thead_aclint_sswi, "thead,c900-aclint-sswi", generic_aclint_sswi_early_probe);
-> +IRQCHIP_DECLARE(csky_aclint_sswi, "csky,c900-aclint-sswi", generic_aclint_sswi_early_probe);
-> 
-> -- 
-> 2.43.0
-> 
+On Sun, Nov 29, 2026 at 12:03=E2=80=AFPM Inochi Amaoto <inochiama@gmail.com=
+> wrote:
+>
+> On Sun, Nov 29, 2026 at 03:25:21AM +0000, GUO Ren (XuanTie) wrote:
+> > Add the "csky,c900-aclint-sswi" compatible for the XuanTie C9XX SSWI
+> > device. The "thead,c900-aclint-sswi" compatible is deprecated.
+> >
+> > Signed-off-by: GUO Ren (XuanTie) <guoren@kernel.org>
+> > ---
+> >  .../bindings/interrupt-controller/thead,c900-aclint-sswi.yaml         =
+| 4 +++-
+> >  1 file changed, 3 insertions(+), 1 deletion(-)
+> >
+> > diff --git a/Documentation/devicetree/bindings/interrupt-controller/the=
+ad,c900-aclint-sswi.yaml b/Documentation/devicetree/bindings/interrupt-cont=
+roller/thead,c900-aclint-sswi.yaml
+> > index 0b34ed5b4639..edaf3af49912 100644
+> > --- a/Documentation/devicetree/bindings/interrupt-controller/thead,c900=
+-aclint-sswi.yaml
+> > +++ b/Documentation/devicetree/bindings/interrupt-controller/thead,c900=
+-aclint-sswi.yaml
+> > @@ -18,13 +18,15 @@ description:
+> >
+> >    Following variants of the SSWI ACLINT supported, using dedicated
+> >    compatible string
+> > -  - THEAD C900
+> > +  - THEAD C900 (deprecated)
+> >    - MIPS P8700
+> > +  - C-SKY C900
+> >
+> >  properties:
+> >    compatible:
+> >      oneOf:
+> >        - enum:
+> > +          - csky,c900-aclint-sswi
+> >            - mips,p8700-aclint-sswi
+> >            - spacemit,k3-aclint-sswi
+> >        - items:
+> >
+> > --
+> > 2.43.0
+> >
+>
+> Hi Guo,
+>
+> Since T-HEAD C900 is marked as deprecated, is it better to also mark the
+> compatible thead,c900-aclint-sswi as deprecated.
+Yes, I would put below in the next version:
 
-LGTM.
+--- a/Documentation/devicetree/bindings/interrupt-controller/thead,c900-acl=
+int-sswi.yaml
++++ b/Documentation/devicetree/bindings/interrupt-controller/thead,c900-acl=
+int-sswi.yaml
+@@ -18,8 +18,9 @@ description:
 
-Reviewed-by: Inochi Amaoto <inochiama@gmail.com>
+   Following variants of the SSWI ACLINT supported, using dedicated
+   compatible string
+-  - THEAD C900
++  - THEAD C900 (deprecated)
+   - MIPS P8700
++  - C-SKY C900
+
+ properties:
+   compatible:
+@@ -27,10 +28,15 @@ properties:
+       - enum:
+           - mips,p8700-aclint-sswi
+           - spacemit,k3-aclint-sswi
++      - items:
++          - enum:
++              - sophgo,sg2044-aclint-sswi
++          - const: csky,c900-aclint-sswi
+       - items:
+           - enum:
+               - sophgo,sg2044-aclint-sswi
+           - const: thead,c900-aclint-sswi
++        deprecated: true
+       - items:
+           - enum:
+               - anlogic,dr1v90-aclint-sswi
+@@ -82,7 +88,7 @@ examples:
+   - |
+     //Example 1
+     interrupt-controller@94000000 {
+-      compatible =3D "sophgo,sg2044-aclint-sswi", "thead,c900-aclint-sswi"=
+;
++      compatible =3D "sophgo,sg2044-aclint-sswi", "csky,c900-aclint-sswi";
+       reg =3D <0x94000000 0x00004000>;
+       #interrupt-cells =3D <0>;
+       interrupt-controller;
+
+--=20
+Best Regards
+ Guo Ren

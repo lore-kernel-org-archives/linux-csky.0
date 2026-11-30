@@ -1,102 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796014156;
-	b=yppWWFrUca0jZQqW1ww6ZWr9RvqCtC0Owd8k8MSu9CBXFQE4Vrhp7q6C3pEBO5Fs6NXK
-	 C6abx/TT8vf9VumHz4Rljxsp23+2QX9RHk8mEZ9YL31xmoJ171Ln5y1Ju9kk9e57Mdo6w
-	 BZ2yGb2VgTspHRw36jFX39QPaqSeDlFTHp3s0Mpk7y7TiU93s6xbuEK5QF3uJeEPesgxP
-	 b0wly4cNkP5mLmSSHOpkfrZ/lsIBDBS4VOsirN/guhMLL/1Ku9D9RHH1dV4vdXrbQF7md
-	 Zt5X4hoetWj853DL0sAryW5EYcvTxN5k28VbQssO2hT/L1NFa4dqNcSReFWUqqMgM6Q==
+	t=1796019931;
+	b=D6Iuf5eACewyfv4IHDTAPWFzwMfyIweFb3aJ2PXqwHkVngI+w7VsVGwYD8Y50AtXppEu
+	 k6ckxNT1HLjGpNtleVqyaAo59AunolenK05xAfCdU01lX4+MHtA0AtAk0ZPxhvfXAg/UL
+	 nQP3aYVkhkZNysKXKGnIESyqEjP2Xctl49rweQ+Od+24G9BwhjcWzL9tRgEagTp5XuZoT
+	 QC21IQ/MWvx+DPDQ4IFl4Ifdscmuf9vFpQm+rs1xdH+Iajk8jpz6hI4B5H6AHYbe62OOM
+	 fXjFPBuseXnBOfnS2fb8P7cLtC/5F0tEau44rh1sRkqizuz7cZtRT3y1ylwqQYE35wQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796014156;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=tNCmmk/w/o+9V7fMvstgAguZqzpS+Cw95F9Yb6964LE=;
-	b=aBh7S4MiaeTtKRQOIEdRubGXKW/P2wZFv61jlBjjQCAFcnEgT5DJq5GilJg+TVCU7Qay
-	 jl7a6PQJ/G2PxhSSED6KJzlgQIAIT/Xfnu/OY7VJEzHH2T4spb08KuEtvfrekCnNQP+2t
-	 MDfBcm/KLuzlb41QKQ1lQ3LJrwztjeqxPgT2pfrjBxGZn7JIqW5Ba/IA6TH9HLg4/xC8e
-	 si3EN2n/7jka5eEa2x6AeuuiHCWA8ZcqfrqK5CDw+1PpdALMdM2eXFa4b8Vzmgut1UHbv
-	 5PpuKqPX5kHL34kWUP/orwNkthFyvoYoVCHv2uddgnIQL6IUtOS1lDpE8TEv+qgjfHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796019931;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=paDaTHkTdB0DtFwlvT/8qdLqUyMV7tONQ136lIHGk+k=;
+	b=Hz0Y097V6z1DUPa2+2fTi3hIfw8hW7alF/y55w+85HS5DC1t/pfAQ1HKIx4q9Xd8B1HD
+	 l6Y9bK+/nt88ZIuxiIkxnGseSuy1TfBF+LfF+ORN5xxwM9fx7sjRzH1dcGnCSNEStXDBF
+	 yuYz7xAQgSrLfvnTr2fTQoC8YshZPAz1/9nancZGzdaxNPHm5bnGRXAUZkdzpUHh8sr46
+	 kYiUdEbitmh3GPeztR0853TJGlLn3JZTSlPt/TgCyFtb/me0cuGIG0aH5F99EKC8DAKTg
+	 D9C+uaXUdGocEJcDykS8uQ8e49QoZgDmbrnuzOMvT9S24lYyuM4HK9mtkq86rU8yfXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aEr+okc7;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KKUq54MI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D23D6606A31C
-	for <linux-csky@vger.kernel.org>; Mon, 30 Nov 2026 04:49:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D23D6606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB266606A31C;
+	Mon, 30 Nov 2026 06:25:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aEr+okc7
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8c6c06b3321so7958499b3a.3
-        for <linux-csky@vger.kernel.org>; Sun, 29 Nov 2026 20:49:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796014155; x=1796618955; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tNCmmk/w/o+9V7fMvstgAguZqzpS+Cw95F9Yb6964LE=;
-        b=aEr+okc7WQW4/fX1knlQiZ59caeT9eqw8BUGj50ljE0bp2VHOnHj1++UgazAmswIbG
-         fy/dtoZ5jK8tSNILzYJR0zZRDvyVVGS2/VdU4BUgdVugxLei68+z4CICG6txIKPQwXpv
-         2H15jK7+ErUc7adJqqEtxccH9N1nNRUP05wuNTYiYnq/WOvlRLsD23vg4CBxDmgYhBW+
-         3V3GD6WEVhjGEcVZ+1/VMPCdkV9arNizYHWqwD0FpuZaoM9mtp0GF9ErgstsHKcMrxOP
-         k3VxS10pszr1XN4WtOc+ld3h4KxQieUPlOJ1p8hDRM+FRFDSP6hS0IH/QTPJ4A3ug8Z2
-         eyWw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796014155; x=1796618955;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=tNCmmk/w/o+9V7fMvstgAguZqzpS+Cw95F9Yb6964LE=;
-        b=da4nScqdnLULCzneqF6FerEp25ka9/nUs/6gOHRLTyEnO5mFM/Gz+QeCqT8g04T+lt
-         sSTMd9U4ZI18atcnO00fUmcKBM8lsII/AYAk0Geq0Ad/G3mziCf5XHZS2otaYcXmNFHA
-         GTmIugURXIvkDoBYKTqudHtiLUFBjzvduKYyEkwUdLOWKoQFBK6aZhlg+mVh94p3YmqI
-         T2WCVt7jJgqFr4zYMlfyzaHn/ZLisagzVE/hgKjRy4OxSCG3eimDY8jri1C6GXkCweoA
-         GZ4gPau4vvMQn+PTk/Jf3W3ygfTTAjMjJRT5af+WrOKxxShLpJDpXf//BenfRxoO/uVH
-         SNcA==
-X-Forwarded-Encrypted: i=1; AL+hErGz/vR8RyUctDxC681Sjq18LT0LCh3ORmzP3Qu2EvMl9W/+ZJ9qArawJkJ+WBnX59ShwgAZsfEdiKkY@vger.kernel.org
-X-Gm-Message-State: APuU4Z9ehn7tN2TtGwMhfr1Vm4fh26DQY+wJDnAlrjQI6Ek35U6TEeoW
-	HhDjy17AlI72XqbWV/PKqlXHHjBUgiDnDn5HSxB+JsgSMa2jacY23DA6
-X-Gm-Gg: AZFdTZdzMw6Og33EM2gbz1V2999W4c/w45UsbA2V3R+OX5vrzaCduP7fRkEdlXoPWBB
-	7WyakMWLJIHWDMpmJEVErWHIDxZCSqCwmVJuhStGrYtew3H3S7zTjYmJmZ2rl+dkzeEmHUglTBG
-	VmMVT2u2OVz4IhkfmrWmbyk4hmlj+5/rp439RshWa+6J+wdrTB1/AalIsWvMZu1EXiGh5V2D+ux
-	12U4fsnOPZid9YwUdmq12FrytmX3IbEAbrYM7OWZfc5/2pkSUZGrpylyFBoHydoUeOHBMZpA4LC
-	2b1VdVsQxZBObh9FzoJoFhVbpbUf09RISMQjRtM7fDLEHW/dQeg+9sXwTZFBYBRQ4aDspSnIA0D
-	uMWWTOgMGkJOcHENsUD9KcYlgOJyGi95Y6civhv9oIc9hhOfEd89iRM+Hd6nXBb0KL6Yc7+Wm7A
-	9Ep0lZaWI8mE+7CzjbPP7De1bRtq4h5xwzW1Ar7KRgurm9qkQjJ201let8XqN5FDRK+82fun+Xd
-	DIkxXkWVmAAhejqDaYvM7HAdXvAibha5AdXlhhI432b9TipcctnEMe+lgBcfxcz/xbA39TEWDfj
-	ZLIcugluR7YkOB3/TL6R7Z+Zwkz6TdUkqhAFxp6xKbaxvHt8
-X-Received: by 2002:a05:6a00:17a3:b0:8bb:1b05:dd39 with SMTP id d2e1a72fcca58-8c87bdb43aemr31657588b3a.11.1796014155089;
-        Sun, 29 Nov 2026 20:49:15 -0800 (PST)
-Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c219sm16981498b3a.18.2026.11.29.20.49.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 20:49:14 -0800 (PST)
-Date: Mon, 30 Nov 2026 12:49:02 +0800
-From: Inochi Amaoto <inochiama@gmail.com>
-To: Guo Ren <guoren@kernel.org>, Inochi Amaoto <inochiama@gmail.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Inochi Amaoto <inochiama@outlook.com>, Samuel Holland <samuel.holland@sifive.com>, 
-	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, Chen Wang <chen.wang@linux.dev>, linux-riscv@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, linux-csky@vger.kernel.org
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KKUq54MI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0C8C1F000C1;
+	Mon, 30 Nov 2026 06:25:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796019931;
+	bh=paDaTHkTdB0DtFwlvT/8qdLqUyMV7tONQ136lIHGk+k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=KKUq54MIXMUBaEQyhrnIvdPUmV6KXFv8d/em0XPEw7k0VBsdflFWXPsts6FQccP5g
+	 vvh40Ku2srNEdpFxlsMoOBSRpROufhADTVN1BnRRoCfm+EL4TAduE19HSf2EgBrUCU
+	 tblO8lqs8Zg+ID/FHjrsZQAS/Jfz/xEtLvOF2uBbYE7uINvBuSOjktpwDWnc5B2io/
+	 CDt1fYXxIMRSXlruzD25C/LjA0A3jn/CvylhGT8hUB3xEIb1DIJEAJgadHCLV6h5gK
+	 dslq5zlnSfTeRyHlmHc4hR3pozsVfY9Hm3dP20fpAT6c3wSH31jrSkOsfaxtvJ9IYZ
+	 PQ7NUUjeGnIUg==
+Date: Sun, 29 Nov 2026 22:25:29 -0800
+From: Drew Fustini <fustini@kernel.org>
+To: "GUO Ren (XuanTie)" <guoren@kernel.org>
+Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Inochi Amaoto <inochiama@outlook.com>,
+	Inochi Amaoto <inochiama@gmail.com>,
+	Samuel Holland <samuel.holland@sifive.com>,
+	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
+	Chen Wang <chen.wang@linux.dev>, linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-csky@vger.kernel.org
 Subject: Re: [PATCH 2/3] dt-bindings: interrupt-controller: Add
  csky,c900-aclint-sswi compatible
-Message-ID: <awz_5OWxt6tiblE7@inochi.infowork>
+Message-ID: <aw0W2Zi9XcDYZ4MP@thelio>
 References: <20261129-sswi-v1-0-003d9b8b9588@kernel.org>
  <20261129-sswi-v1-2-003d9b8b9588@kernel.org>
- <awujpqBwzap2_nF4@inochi.infowork>
- <CAJF2gTQLnAkxB5nGn+69ZqqphCVgnRdofa99agonKWdkVs6nRw@mail.gmail.com>
 X-Mailing-List: linux-csky@vger.kernel.org
 List-Id: <linux-csky.vger.kernel.org>
 List-Post: <mailto:linux-csky@vger.kernel.org>
@@ -106,104 +69,17 @@ List-Unsubscribe: <mailto:linux-csky+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-csky+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAJF2gTQLnAkxB5nGn+69ZqqphCVgnRdofa99agonKWdkVs6nRw@mail.gmail.com>
+In-Reply-To: <20261129-sswi-v1-2-003d9b8b9588@kernel.org>
 
-On Mon, Nov 30, 2026 at 09:26:37AM +0800, Guo Ren wrote:
-> On Sun, Nov 29, 2026 at 12:03 PM Inochi Amaoto <inochiama@gmail.com> wrote:
-> >
-> > On Sun, Nov 29, 2026 at 03:25:21AM +0000, GUO Ren (XuanTie) wrote:
-> > > Add the "csky,c900-aclint-sswi" compatible for the XuanTie C9XX SSWI
-> > > device. The "thead,c900-aclint-sswi" compatible is deprecated.
-> > >
-> > > Signed-off-by: GUO Ren (XuanTie) <guoren@kernel.org>
-> > > ---
-> > >  .../bindings/interrupt-controller/thead,c900-aclint-sswi.yaml         | 4 +++-
-> > >  1 file changed, 3 insertions(+), 1 deletion(-)
-> > >
-> > > diff --git a/Documentation/devicetree/bindings/interrupt-controller/thead,c900-aclint-sswi.yaml b/Documentation/devicetree/bindings/interrupt-controller/thead,c900-aclint-sswi.yaml
-> > > index 0b34ed5b4639..edaf3af49912 100644
-> > > --- a/Documentation/devicetree/bindings/interrupt-controller/thead,c900-aclint-sswi.yaml
-> > > +++ b/Documentation/devicetree/bindings/interrupt-controller/thead,c900-aclint-sswi.yaml
-> > > @@ -18,13 +18,15 @@ description:
-> > >
-> > >    Following variants of the SSWI ACLINT supported, using dedicated
-> > >    compatible string
-> > > -  - THEAD C900
-> > > +  - THEAD C900 (deprecated)
-> > >    - MIPS P8700
-> > > +  - C-SKY C900
-> > >
-> > >  properties:
-> > >    compatible:
-> > >      oneOf:
-> > >        - enum:
-> > > +          - csky,c900-aclint-sswi
-> > >            - mips,p8700-aclint-sswi
-> > >            - spacemit,k3-aclint-sswi
-> > >        - items:
-> > >
-> > > --
-> > > 2.43.0
-> > >
-> >
-> > Hi Guo,
-> >
-> > Since T-HEAD C900 is marked as deprecated, is it better to also mark the
-> > compatible thead,c900-aclint-sswi as deprecated.
-> Yes, I would put below in the next version:
-> 
-> --- a/Documentation/devicetree/bindings/interrupt-controller/thead,c900-aclint-sswi.yaml
-> +++ b/Documentation/devicetree/bindings/interrupt-controller/thead,c900-aclint-sswi.yaml
-> @@ -18,8 +18,9 @@ description:
-> 
->    Following variants of the SSWI ACLINT supported, using dedicated
->    compatible string
-> -  - THEAD C900
-> +  - THEAD C900 (deprecated)
->    - MIPS P8700
-> +  - C-SKY C900
-> 
->  properties:
->    compatible:
-> @@ -27,10 +28,15 @@ properties:
->        - enum:
->            - mips,p8700-aclint-sswi
->            - spacemit,k3-aclint-sswi
-> +      - items:
-> +          - enum:
-> +              - sophgo,sg2044-aclint-sswi
-> +          - const: csky,c900-aclint-sswi
->        - items:
->            - enum:
->                - sophgo,sg2044-aclint-sswi
->            - const: thead,c900-aclint-sswi
-> +        deprecated: true
->        - items:
->            - enum:
->                - anlogic,dr1v90-aclint-sswi
-> @@ -82,7 +88,7 @@ examples:
->    - |
->      //Example 1
->      interrupt-controller@94000000 {
-> -      compatible = "sophgo,sg2044-aclint-sswi", "thead,c900-aclint-sswi";
-> +      compatible = "sophgo,sg2044-aclint-sswi", "csky,c900-aclint-sswi";
->        reg = <0x94000000 0x00004000>;
->        #interrupt-cells = <0>;
->        interrupt-controller;
-> 
-> -- 
-> Best Regards
->  Guo Ren
+On Sun, Nov 29, 2026 at 03:25:21AM +0000, GUO Ren (XuanTie) wrote:
+> Add the "csky,c900-aclint-sswi" compatible for the XuanTie C9XX SSWI
+> device. The "thead,c900-aclint-sswi" compatible is deprecated.
 
-That's good for me. Just a reminder: please put the devicetree change
-as a separated patch.
+The commit message does not say why the thead compatible is deprecated.
+It seems a bit unusual to change the compatible that upstream dts is
+already using.
 
-For these two separated patch in the next version:
-
-Reviewed-by: Inochi Amaoto <inochiama@gmail.com>
-
-Regards,
-Inochi
+Thanks,
+Drew

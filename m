@@ -1,65 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796633676;
-	b=41UeWN/CFftqoqZf5sTSwL10tB9qsEEDITxwn+7Il4hI9val6LHG9PFUEYgVdacskJm7
-	 VS9hIwerh0tj+zsylBs9ZRsmCbYqZr7iQdmznsqCHOAqqZzecOVMixYx9ekW72zPbKssg
-	 Ke0YITqqm0o4VYSqSBrFdnx0zdMR8EhsCD7qctT2Bc2ZMxaSKMTWeAc4hLEIe3OJhkwV3
-	 6+3uz5AUGcEelRUwmy4oalWK4Lm5YsAPVlawNvVMp6epmlEOIhT1gNBz2sbhSTW39dS/s
-	 h1yAaZq78uG4g90Zo1hVoR2D4RRJudoXTf7DsY/MrZzGhRTBYz+fLmr5ZSIbPFCVXBA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796633676;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=5wKpznLPtl5heXbwB8vzBVBgUuRJI7aL2fZukuhynV4=;
-	b=4KcDfodtfMf2v+hgXoegMKRjyrEFpXDnOo1piHi8+7dvm1AHeMMAHQZ+6o8fD4zpTCMn
-	 tI+jRnPkRelwfCpx1alkZImm+Qx+DWTgzZAQYvGLWeHuFJZtYT6ojXoIQFPW6q1u8RsEr
-	 yZ2ZME5tQXu9ENLvTorv2rvMFOkH37EpBvI5zkw8ZPEnTpXnfFvzJhWgiop+xB/3plFgG
-	 vbOrGLodiBeSE3CIoMZ5yBrab/p4JtjeJiqZ6rTWwhy7hL74aoMnkRwYojuTNGW/MSFuE
-	 CwwfCL5vqVkENFfXFbE6dkKFdVVNDYMuRKioS+fXW4IQ+MgXL2B4LrEA5rlYMRYjknA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=gpp5s2nD;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=NC98ej4Y;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796659837;
+	b=snLd1QajSbkj7K+StfSB2TwaRFShymJxtVN7FbsRx1mE8Iul/YTnLxZNMeChxXZNxylQ
+	 PK0lsaCijgDS+HmaHKyd6/ggR8QsQPpkYlmLYDNBbYih9Rq2v4vZvOb2XFM1U6SJegwjI
+	 z4TiUP8L6jELtox6xw2IW8yDn2cWExDHnb9RY4WAqpMkvOrjJwGgs/A8nnOXlaDyuZVdb
+	 gQawAR2UGxHf1RdvTReHoTfoiqBY2RrnlxPrgFprtxd2XRDVOr0uGOmrQKvHKZmym1S2u
+	 GwDpdwOx1Z0nws9XHQX+j5bD3VmVKclC7WiyRXAgvMNO8Gs4nlJn8WVd1iPccqX2pkw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659837;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=TbR/GIqMeO8AyfBQ3mFs38PUiqYbfF/msnBTjbIXOjc=;
+	b=0vel2FvT8crycRcOqjyolI+IYFu8T+SvkF2qxG02hXWagUSWWvLYqFcuOf+qL/4UvjB9
+	 Gq6zsSK9/wfsVrs4beCR2cnIQ+nZaU4+hTOwzmv9rn4FAgnrqTXdYMiCfjj8fD6YeAN8R
+	 ve6AiIyJZF85TEa3FcY8lw2OcaYp6Va5D9Zcz/KswF6xeaBdBnGOi0PT4QorB3he3HMd+
+	 vh2aMushnqIEG6eataxvXddWb2bnlILTzUOhWq3Zg8n+Q85OYQUS0y9oNJhzoviI0iGov
+	 CmJGcnlxCRGyXSVRsgDp5TPo39OBgbIwzFjrMycAYU2S8F3blP6cGTo4A8lNMpESKGg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nm7DociZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C04C606A32D;
+	Mon,  7 Dec 2026 16:10:36 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nm7DociZ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796659836;
+	b=rFXozm32leMsD76j6f5YhTdNigl3nQHvKv6BLIv4xB2veFA+juKFyhWRfg2BHwJhYl5+
+	 q5tpEFNzu0yjKhUtZdNY8w7HrekVZTJyn9smsa16egM34+Cz0660g1yoARKOWnGwJqnTD
+	 zT/9Tgy/yjtCrIB74rT/FhwThKOxbqAKOvfRskqjwgU9ZEYepuRTstxBo0hmmyW2iLXGT
+	 CRhEQ6mpxXg5aJMLuyRe8nkVLtZldZAjpNVqDBb2rXoZYvlt0+4fSmzle0vN6kXli/PpV
+	 PEyiR5idL8t58FO+bSSVgMmpPCDGRdTDInB9uSfp9i74rSShQIBSDkqNvr/qW+2mZtQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796659836;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=TbR/GIqMeO8AyfBQ3mFs38PUiqYbfF/msnBTjbIXOjc=;
+	b=fbE1Y+4d1DEt/znhPK4/MefFsgbTUke2DROd7LbCpcElcz+7xKsicsrdPyWNqPrxuhEa
+	 +Qb/WhBQZ8DV0nww4rT9qBPG0NCRMDSRDgSlIdY11AnsSz8+8O+/4uPdib1jJo/mnq/Fu
+	 4g9HBqYJ1fI5n0nN/+xvHp7lKVyTJJ5zwMElGYeOR5bij/GSu6GtpLAD9foN6wAtXV4nF
+	 sH1uIUwbjQLS+ae/Ib+ykP0iU4NFp5A3cOWmEhjZZCOo3nDiSbDhv9nfuKy7u9bPr1sjY
+	 WruPXIg8L5dwbZtpYIaLjuiEhXtMabxXVA3SiNEGC8jFJ+mgrSHUyicQWYRAY/L2jww==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A52D2606A31F;
-	Mon,  7 Dec 2026 08:54:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A52D2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=gpp5s2nD;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=NC98ej4Y
-From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796633673;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=5wKpznLPtl5heXbwB8vzBVBgUuRJI7aL2fZukuhynV4=;
-	b=gpp5s2nDqqvuXCqLCBtXIQHbF20HlbwgpE2Y6CZ1twsTmE/7p41maa8j6f719AE5Kr4Fpm
-	tjj0+NRwMdD1nPdKZv9IrDFxDGT3Jhxt6mqm9TIEDPmb0EED38+k8EX1I0NYtmnYUhHJOP
-	yvoJQfIN/E41uV+N3slBvw4J6ZXU+/7NjBnu2eLLnpcnHT7rt6/sonWvxmgcKG1PaP9QA2
-	fKpGB19ffXv182LoKoK+fKBMVoy6Ns6HUmNADRTYbfi/lQhlY6Vc+jhDlgdgXwZkgxGaCg
-	TEhIwV6cpXLrdJ4YlsgaJmsAO0p8+sMosDOToUW3o8LtbTJnAz9R3ZYf4t8e+g==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796633673;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=5wKpznLPtl5heXbwB8vzBVBgUuRJI7aL2fZukuhynV4=;
-	b=NC98ej4YW+vKzgofKcEZVq1ZgaWFLEraIU/3Kf+F4E2jEp8K+5TgSOPA8HIzLXEliX5trC
-	oJSNRW/bORNnHrBQ==
-Subject: [PATCH v2 0/4] clocksource: Drop the inclusion of
- asm/clocksource.h
-Date: Mon, 07 Dec 2026 09:54:19 +0100
-Message-Id: <20261207-vdso-asm-clocksource-v2-0-b18f58d1758b@linutronix.de>
+	by smtp.kernel.org (Postfix) with ESMTPS id 8CA201F00A12;
+	Mon,  7 Dec 2026 16:10:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796659836;
+	bh=TbR/GIqMeO8AyfBQ3mFs38PUiqYbfF/msnBTjbIXOjc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Nm7DociZr3iNessYK9BMQ3LAGFq6ublCET79wozlu1EMp21a8r+7ljchs7cugJMs+
+	 /Z3xjbv9Hj5HP+dR1pTQe8qRuSZ1nB/yBZeHq/p2v5gRQ0Wdigemk2cwO1gKjsXm0c
+	 qfscNMPOOY71wpl8c+gT4LmXAPZDcZm3qHyCCgqqLDLJdzWXqmWFcslme6cJ8gEIn2
+	 B0wnFIZPzaLx6aoK99NQt44neaZxYugW7wKzjBWJEG+JPlXws0/QehQRGkJ+ixEbgU
+	 M/BJPXRXYzMjpVULRw0n9zeo3lgT9fZgyfPbK/i9z+rRfoB5XwtOU7DqKKZsvDP4yE
+	 MShQWHdtG/5yQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1B7D250DEF;
+	Mon,  7 Dec 2026 16:10:34 +0000 (UTC)
+From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
+Date: Tue, 08 Dec 2026 00:09:40 +0800
+Subject: [PATCH v2 01/17] riscv: sunxi: describe the wider Allwinner SoC
+ family
 X-Mailing-List: linux-csky@vger.kernel.org
 List-Id: <linux-csky.vger.kernel.org>
 List-Post: <mailto:linux-csky@vger.kernel.org>
@@ -70,71 +84,80 @@ List-Owner: <mailto:linux-csky+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NQQ6CMBBFr0JmbU07mAZdeQ/DAtupTMSWtNBgC
- He3krhz+V7y318hUWRKcKlWiJQ5cfAF8FCB6Tv/IMG2MKBErVDWItsURJdewgzBPFOYoyEhtXZ
- no9CitFCmYyTHy569tYV7TlOI7/0lq6/9BU//g1kJKbTrqKm1w0bfrwP7eYrB83K0BO22bR9w2
- s63vAAAAA==
-X-Change-ID: 20261203-vdso-asm-clocksource-066f9c12d20d
-To: Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>, 
- Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-csky@vger.kernel.org, 
- loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
- linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
- sparclinux@vger.kernel.org, 
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
- =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796633668; l=1953;
- i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=EJE7Hp0Zs4E9OtpjG0d2WLeLidLniaLUVkhWAs/ypp4=;
- b=ov3Jc3eSQWEbTWaEpe1CaWuAAabA6AGVxFERRjiWPNHqRZ8wVGVRBWkfaZkBA8Ve+w9db5F85
- 2V2OQ5MIYCABfyKCykNOO65qw3ICNchlXgBiHks/zey8HKXSIQiAqYU
-X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
- pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
+Message-Id: <20261208-v861-v2-1-5f227d05c20a@iscas.ac.cn>
+References: <20261208-v861-v2-0-5f227d05c20a@iscas.ac.cn>
+In-Reply-To: <20261208-v861-v2-0-5f227d05c20a@iscas.ac.cn>
+To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Guo Ren <guoren@kernel.org>, 
+ Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+ Samuel Holland <samuel.holland@sifive.com>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Inochi Amaoto <inochiama@outlook.com>, Stephen Boyd <sboyd@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Chen-Yu Tsai <wens@kernel.org>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, Han Gao <gaohan@iscas.ac.cn>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Maxime Ripard <mripard@kernel.org>
+Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Paul Walmsley <paul.walmsley@sifive.com>, 
+ Palmer Dabbelt <palmer@sifive.com>, Conor Dooley <conor@kernel.org>, 
+ devicetree@vger.kernel.org, linux-csky@vger.kernel.org, 
+ linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-sunxi@lists.linux.dev, linux-rtc@vger.kernel.org, 
+ Icenowy Zheng <uwu@icenowy.me>, Han Gao <rabenda.cn@gmail.com>, 
+ Conor Dooley <conor.dooley@microchip.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796659831; l=1042;
+ i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
+ bh=n4Ne2Y8/6vgsTIFTkn6M8bIW7CsHM9VOTCpWwiwkr1Y=;
+ b=yfXhzhIzP3gTADgmZQfJZM/KIR2+lN34fnM8KASemcSOS8aG90S53BHXzVvBKYRYzv04kCn/Y
+ l5b4SM9H9z3DDT7UgOzhiJgiLKClz6b0tIH3rLGt8/fBauBjMvlbwcY
+X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
+ pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
+X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
+ auth_id=1262
+X-Original-From: Han Gao <gaohan@iscas.ac.cn>
+Reply-To: gaohan@iscas.ac.cn
+Content-Transfer-Encoding: 7bit
 
-Only x86 requires asm/clocksource.h. As the generic vDSO infrastructure
-includes this header all other architectures are force to provide it.
-But on x86 all users of the header already include it explicitly,
-making the inclusion from linux/clocksource.h unnecessary.
+From: Han Gao <gaohan@iscas.ac.cn>
 
-Drop the inclusion of asm/clocksource.h from linux/clocksource.h.
+ARCH_SUNXI is about to cover the V861 as well. Make its prompt and help
+text generic instead of adding another option.
 
-Also remove all the now unused architecture-specific files.
-
-Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Acked-by: Paul Walmsley <pjw@kernel.org> # arch/riscv
+Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
 ---
-Changes in v2:
-- Avoid build breakage for hyperv_timer.c with a new commit.
-- Pick up Reviewed-by from Christophe.
-- Link to v1: https://patch.msgid.link/20261204-vdso-asm-clocksource-v1-0-6fae836f286b@linutronix.de
+ arch/riscv/Kconfig.socs | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
----
-Thomas Weißschuh (4):
-      MIPS: vdso: Drop the inclusion of asm/clocksource.h
-      x86/vdso: Drop the inclusion of asm/vdso/clocksource.h
-      clocksource: hyper-v: Explicitly include asm/clocksource.h
-      clocksource: Drop the inclusion of asm/clocksource.h
+diff --git a/arch/riscv/Kconfig.socs b/arch/riscv/Kconfig.socs
+index cecbce0c4983..fa2fbe4a1aec 100644
+--- a/arch/riscv/Kconfig.socs
++++ b/arch/riscv/Kconfig.socs
+@@ -61,13 +61,12 @@ config SOC_STARFIVE
+ 	  This enables support for StarFive SoC platform hardware.
+ 
+ config ARCH_SUNXI
+-	bool "Allwinner sun20i SoCs"
++	bool "Allwinner SoCs"
+ 	depends on MMU
+ 	select ERRATA_THEAD
+ 	select SUN4I_TIMER
+ 	help
+-	  This enables support for Allwinner sun20i platform hardware,
+-	  including boards based on the D1 and D1s SoCs.
++	  This enables support for Allwinner SoC platform hardware.
+ 
+ config ARCH_TENSTORRENT
+ 	bool "Tenstorrent SoCs"
 
- arch/arm/include/asm/clocksource.h        |  7 -------
- arch/arm64/include/asm/clocksource.h      |  7 -------
- arch/csky/include/asm/clocksource.h       |  8 --------
- arch/loongarch/include/asm/clocksource.h  | 12 ------------
- arch/mips/include/asm/clocksource.h       | 11 -----------
- arch/mips/include/asm/vdso/gettimeofday.h |  1 -
- arch/powerpc/include/asm/clocksource.h    |  7 -------
- arch/riscv/include/asm/clocksource.h      |  7 -------
- arch/s390/include/asm/clocksource.h       |  7 -------
- arch/sparc/include/asm/clocksource.h      |  8 --------
- arch/x86/include/asm/clocksource.h        |  2 --
- drivers/clocksource/hyperv_timer.c        |  1 +
- include/linux/clocksource.h               |  4 ----
- 13 files changed, 1 insertion(+), 81 deletions(-)
----
-base-commit: 58729932fae6f6c2c326b82f4cf1ad5489a7ff96
-change-id: 20261203-vdso-asm-clocksource-066f9c12d20d
+-- 
+2.55.0
 
-Best regards,
---  
-Thomas Weißschuh <thomas.weissschuh@linutronix.de>
 

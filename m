@@ -1,85 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797272727;
-	b=vnLURKYOFapD3n7clGkqptr8cGh3NpjWhTfUzJkV14CLGHc2bhiVmsdUJFvONegwmDCL
-	 o/bBSgBHK2W398u3+np29QALt7MN5pyRVV0K5Hz41Hexl992wkylI1HNGLAvM9/QeOSqX
-	 0t/y53BdnjO40H0om1rB64xiZhFNlxuBR2GKjahu4b+s3h2axQ14oItdrSuoce7q3cXYc
-	 IcfKlRHht2z/UX22kVZIDMpAF80nkwndLpZ3MzcyOarolS9CmLG3OT0AcGOtDqeiYMfRg
-	 +DoRoTFlG0/JC31ENisyKxP2dt6yraHmQc9uLHALD5BN7ZA+27sTR4f9f/wbj3zIfeQ==
+	t=1797274109;
+	b=R+V4hIE8/lxvEuxO+1kLh1hle7axOKwLhdXUys/zw6RYgnNhpQWK1Sk/1hmea3LFKYb+
+	 DfYsR6xjygOPEEGx1U7QzKAe0E0IGSh0BXacJ9zjMkr1txME2ex3lE1PtP1s3N0Y6KfSY
+	 HShEtugcg5AeIOqJU92c/ZCQH9fRli3Cx2+V5+lx7vHxlk9DEyocZB71kZdPhImDq1cel
+	 KO0D13bpQI/McXHjEFTkYLD4fDf4ueT4Os0TiOS2DH/3jSTe9pEI5E1m6ESIZqx3uKp3B
+	 xwr/zfH4pm1qYaxFvqozWzga3yaksdgLv6lZILMDlROX2mKmIfGmZcLU/9A9U53KaOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272727;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:Date:
-	 Message-Id:To:Cc:In-Reply-To:References:X-Mailer;
-	bh=xkK5wMHRUnfFfzC/P6wEl2cRs6QO/K5Y/OZ8Jsxtj4E=;
-	b=qim9Wg7vM4AtwQRpExb67mVuV45gD3+Noblh92pAmaaZMGw50Q0kZwartTAodxCQT9KW
-	 Kox9TD0H6ZAU74Qv/QhzX/GSpcgvDu3fiZcbz9JpcWaZCCjZa5nXd8Sn54T/KEVSGP9x7
-	 kWFRfKKX0qlZ6O3EazUzFvhl58WnO47J3MAu+4roPqFEJiN3EZluso2nReqHOzlzWpUWr
-	 6VgazuYuUFnkpZQhtOWYg7m62967zio3QATZlWHmGtuLAFpUHzZsdZBjKDAddt3lWTZCs
-	 DXZEKTSHX5Gj5a2wiooyV1b+cT+DLcpAFX/z4Gu3GdJkPBV9gr4NL+j+7uwNdqXz51w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274109;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=D5S/UeaOWwdAJeC3+Ib1QHXQ92ugkIZdM6m+WU9NnDM=;
+	b=ARNJyBXiTLYCbCWd6lCPfbnbbDMbkzxeGmmXFDw/rY07pP2K0uVvcwIfIy3XKNaTnIjx
+	 R70ITAVTqZ1jVzxLpxtT9dVkzvU9/yofNSOtc/k9Nc5pJnVkuuGaL1tXlptbNJAfJojLw
+	 u8rZYPxMnwR7efsoeFPEzsaMUreYtg2oEIYZRF+0j0jCSTHgvo5HeNCN6FBweZ5uem+ZB
+	 4h7Ilm2cgG+znvIWLtUQKT0vH2jnKRIKYlfReYetuSVYiDdUsS6nNBG1/766vT5W+e+dX
+	 CemxZJTMRnAana63CsAh6IzNd2y49SsOSocQI8Y3cCBb0PevuVXOr4uCVQfW27xvXYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Djg9Ytvy;
-	arc=none smtp.remote-ip=74.125.227.133
-Received: from mail-pj2-f5.google.com (mail-pj2-f5.google.com [74.125.227.133])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CCjU9r9H;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95E68606A322
-	for <linux-csky@vger.kernel.org>; Mon, 14 Dec 2026 18:25:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95E68606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1097C606A33A
+	for <linux-csky@vger.kernel.org>; Mon, 14 Dec 2026 18:48:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Djg9Ytvy
-Received: by mail-pj2-f5.google.com with SMTP id d9443c01a7336-2f03335ec43so16828135ad.0
-        for <linux-csky@vger.kernel.org>; Mon, 14 Dec 2026 10:25:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797272726; x=1797877526; darn=vger.kernel.org;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=xkK5wMHRUnfFfzC/P6wEl2cRs6QO/K5Y/OZ8Jsxtj4E=;
-        b=Djg9YtvyCibzjlpdXaxtdeCc1Ef4IymDDXSg26MgFijbX5zUlqyJzSmDTIJ/wWek+w
-         WecHiomGaYN4BiZuXsdONh+yeyzbUO3v5IQgN+W/9FfMTKcgSKi9NbnTv/lLxHbn4uaE
-         fekzZOQ2IiKxsXPTcTUt4xmBpR7fHdWvVdVtJ8U0B1c735ScwP5H0R/TYsoxku8FvR+6
-         pNIWfR6D0mKE0lXBK4u0p12YGQnZMgwoLBcL5UNUDtPP5/Z6yv0ZOUVQwXzNVd651jW1
-         zHQiwegwKCN7AXi7KrD2YykUrqvmNRBnzKww4rmCxoekf4GEn9XnVBZbYsys9JVWzpVK
-         GQgg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797272726; x=1797877526;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xkK5wMHRUnfFfzC/P6wEl2cRs6QO/K5Y/OZ8Jsxtj4E=;
-        b=bn9mqVUjiu6yC4Gc/wuxctqdsHmnpQ++tc2iS82nbyqVIfr0uItBoDq9BxfUq5X/eI
-         tOExYPrfPToc4O/SixvTkN9WOAdR8fT4HmawN0hFkFkFyqrBdQdIGbkp3gvtvil8JM5s
-         008+Fv+zWAeQ0rfJyOus5J/425Mq/E5BxV5GcBGvyBi3feQS73x5DDD/jpgN+RhDRjfN
-         E/9xgYEQ+sQhJppPWMaceKMeJjKWoPCJrJEBwBwYyM+CspcVZA3Mj+M7f1UxX1bPNZq0
-         f013zd+NfBc+eK9e/X4fr5+em+jjwZwNpzwQolV3ZGvxtALPP1SBCVNXYvwtLD/84S68
-         k70g==
-X-Forwarded-Encrypted: i=1; AL+hErGTCKkhRzLcz+TanB1ptJ9p8pw+QJfSdUthg1aBOInIlLYwRjVKtOqAax4S0YyeZL3UAx/jhGlJP7Jr@vger.kernel.org
-X-Gm-Message-State: APuU4Z9cbqfi1qYzxcsnx0KBbhonU+xg9hT8k82jdn6X087ETBgh7f4S
-	BR+IcYrZ9DYclEa2L73UEma80vULGCRUHcWIlWudhdZ1f34gkIkOs90o
-X-Gm-Gg: AZFdTZcSpttc0C+Zo+S1qeEQrWIaFkU5T4b6CJYjj3tSJPb8KLyUkiBrJqyCsmCC8Uh
-	uumjoA2ARzsCRhPEOFeFQk1iRX5lxFFX8mQfih2FKtxbCUuECjmRG2AmasIOj8b4P4YL665rbtK
-	JQa8+BmVpvMxOGuKf3sdvTpuIEojeTjZ44+ZYblCrObCmBVwKHVOFbqnezQNLQH/m/GGLWbzQNI
-	iAKVuOR04EcVW4Nl+CFPRQD1jkJGlZNRg7bwlIbwC+NnrOYFRkEngMaJWkdEgewSNRVOP8kkaGq
-	w63Ll8akj263y0QBhsEj1i7Ex8bgYFjJssEj0CfHDzlMqGt2MsLok7t17KzhqSiPlBClNIJUtkJ
-	8SeiiwJXPXXtArU/ZvzU6Pv9DsaVJID94s3do/LIJhjxUUYK4jmBoBPHFJUZsSX2YxKCLy3fEiA
-	Dfks0kXi4oU7tJi49KDUNBen9Npl9ghFNt2JxNf8wxHaSoy45M+8w1ChtO4z8oPX3gObDVZCYoN
-	HZGliukqvjnFlyk+cIpBtGURYDz00RztcLQBIBwI96GNiXBBuA7jPivpjd5zZHmBd+weD2a0jCj
-	6UT3mSk6BHm3ykrE15e/UXlOn06CB5+WNEL2fdDrop8T/qQ2/R5JQ1cJzn5QyN8pQcQcV++S8Px
-	jyLD1WLro6clm6EPcIX2uRjXVbTV+dR7Q3ZJJegcD2XonI77sEqV5lQxzKaoz2w==
-X-Received: by 2002:a05:6a21:2d98:b0:3f9:9114:8048 with SMTP id adf61e73a8af0-42341815de5mr6873212637.43.1797272725864;
-        Mon, 14 Dec 2026 10:25:25 -0800 (PST)
-Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbbda42asm4133066a12.16.2026.12.14.10.25.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 10:25:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CCjU9r9H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9FA51F01565
+	for <linux-csky@vger.kernel.org>; Mon, 14 Dec 2026 18:48:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797274109;
+	bh=D5S/UeaOWwdAJeC3+Ib1QHXQ92ugkIZdM6m+WU9NnDM=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=CCjU9r9HWUlgoAcWQWBQkY6dc2qsaCODsDOngI57kllvo/dZ7Rcbd6uaNo45Ootjx
+	 oEqnmKOeQ0k4uq8sWGBjlRX5RgQzxTgMxcnnj/+6fLzIhIGOjsadKHoIusfD9qk5LD
+	 6vlNfCZBcESWxV5YDqwrnVQ99KyYBTp/bO7W4a/1q2h17ZcyH/0be3W+dPSyHfK1UP
+	 bIyVocxdAJW+COskXB6DlEGFbdSnb+S+1tk6Y1DP9DwQZ1+KxWsmw3vzSTNjyw9Dh0
+	 5etPWKsA9yi3oNkU/N0RpZf8X4b+4fOjfCye47Nm/H2aqjn5UZdT0ArRw0Q2j6YVyZ
+	 rogpsybvGhq3Q==
+Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-94958650b09so353937885a.1
+        for <linux-csky@vger.kernel.org>; Mon, 14 Dec 2026 10:48:28 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH8Y2Mj2ZlL8SuezEGWAmDVlXmH1julCPg9J6ohUOTNLD/u+WraXjPdSXwMhwNuVy+i75rw4W003AiB@vger.kernel.org
+X-Gm-Message-State: APuU4Z/ldXBPHXfg61FflpFIJRJXpOCdOlcRdjhPmK99MqIsebNYrkRF
+	u84AbLvkdO4+7DhEnVnps0z0ab8qLXDVbPHG1U2xneFGQ3ahuu/1zeP9dvFK+CYa2gAgo4GEr4o
+	TvDEvr2h8iVRkCN+ZwJmb/2a7Hg/wpKU=
+X-Received: by 2002:a05:620a:470d:b0:944:dbd:8253 with SMTP id
+ af79cd13be357-94afdeb2f9dmr1534340785a.59.1797274107442; Mon, 14 Dec 2026
+ 10:48:27 -0800 (PST)
 X-Mailing-List: linux-csky@vger.kernel.org
 List-Id: <linux-csky.vger.kernel.org>
 List-Post: <mailto:linux-csky@vger.kernel.org>
@@ -89,47 +59,61 @@ List-Unsubscribe: <mailto:linux-csky+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-csky+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [RFC PATCH v2 34/43] mm/damon/lru_sort: Initialise the stub
- access pattern at boot
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Tue, 15 Dec 2026 05:06:06 +1100
-Message-Id: <179727156668.65.8932680672245043091.b4-reply@b4>
-To: Eric Curtin <ericcurtin17@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
- Alexandre Ghiti <alex@ghiti.fr>, 
- Anshuman Khandual <anshuman.khandual@arm.com>, 
- Albert Ou <aou@eecs.berkeley.edu>, Ard Biesheuvel <ardb@kernel.org>, 
- bpf@vger.kernel.org, Catalin Marinas <catalin.marinas@arm.com>, 
- damon@lists.linux.dev, "David Hildenbrand (Arm)" <david@kernel.org>, 
- Eric Curtin <eric.curtin@docker.com>, 
- Greg Marsden <greg.marsden@oracle.com>, Guo Ren <guoren@kernel.org>, 
- Ivan Ivanov <ivan.ivanov@suse.com>, Kalesh Singh <kaleshsingh@google.com>, 
- linux-arm-kernel@lists.infradead.org, linux-csky@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
- linux-riscv@lists.infradead.org, "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
- Mark Rutland <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>, 
- Miroslav Benes <mbenes@suse.cz>, Matthias Brugger <mbrugger@suse.com>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, 
- Ryan Roberts <ryan.roberts@arm.com>, SJ Park <sj@kernel.org>, 
- Vlastimil Babka <vbabka@suse.cz>, Will Deacon <will@kernel.org>
-In-Reply-To: <20261201015240.1017259-35-ericcurtin17@gmail.com>
-References: <20261201015240.1017259-1-ericcurtin17@gmail.com>
- <20261201015240.1017259-35-ericcurtin17@gmail.com>
-X-Mailer: b4 0.16.0
+References: <20261208212023.2149318-1-song@kernel.org> <CAPhsuW6FLmAtYBzUWWJ71UeqPR1wn4jHF88cUOvPisU++74GzA@mail.gmail.com>
+In-Reply-To: <CAPhsuW6FLmAtYBzUWWJ71UeqPR1wn4jHF88cUOvPisU++74GzA@mail.gmail.com>
+From: Song Liu <song@kernel.org>
+Date: Mon, 14 Dec 2026 10:48:15 -0800
+X-Gmail-Original-Message-ID: <CAPhsuW6G_AH7ShP5Q+M9p=-9vHAU0pTSkVOM4rv02sXVbDo8uQ@mail.gmail.com>
+X-Gm-Features: Aa3M54ox9IkJoEbD2MuokoXFheEUfWjK0Ri2gVGrjvuR0lQMuXEWo_VUAoc42pM
+Message-ID: <CAPhsuW6G_AH7ShP5Q+M9p=-9vHAU0pTSkVOM4rv02sXVbDo8uQ@mail.gmail.com>
+Subject: Re: [PATCH v4 00/31] Move notrace from inline to __always_inline
+To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	linux-arch@vger.kernel.org, live-patching@vger.kernel.org, 
+	mhiramat@kernel.org, rostedt@goodmis.org
+Cc: mark.rutland@arm.com, peterz@infradead.org, ojeda@kernel.org, 
+	david.laight.linux@gmail.com, kernel-team@meta.com, 
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, x86@kernel.org, 
+	Juergen Gross <jgross@suse.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, bpf@vger.kernel.org, 
+	"Paul E. McKenney" <paulmck@kernel.org>, Frederic Weisbecker <frederic@kernel.org>, rcu@vger.kernel.org, 
+	Tejun Heo <tj@kernel.org>, Dennis Zhou <dennis@kernel.org>, Will Deacon <will@kernel.org>, 
+	Boqun Feng <boqun@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
+	linux-arm-kernel@lists.infradead.org, 
+	Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
+	Nicholas Piggin <npiggin@gmail.com>, Christophe Leroy <chleroy@kernel.org>, linuxppc-dev@lists.ozlabs.org, 
+	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, loongarch@lists.linux.dev, 
+	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+	linux-mips@vger.kernel.org, Yoshinori Sato <ysato@users.sourceforge.jp>, 
+	Rich Felker <dalias@libc.org>, John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, linux-sh@vger.kernel.org, 
+	Arnd Bergmann <arnd@arndb.de>, Guo Ren <guoren@kernel.org>, linux-csky@vger.kernel.org, 
+	Michal Simek <monstr@monstr.eu>, 
+	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, 
+	linux-parisc@vger.kernel.org, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, linux-riscv@lists.infradead.org, 
+	Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, 
+	David Hildenbrand <david@kernel.org>, linux-mm@kvack.org, Marc Zyngier <maz@kernel.org>, 
+	Anup Patel <anup@brainfault.org>, linux-pm@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Eric and Ryan,
+On Wed, Dec 9, 2026 at 11:24=E2=80=AFAM Song Liu <song@kernel.org> wrote:
+>
+> Hi Masami,
+>
+> Could you please review this version?
+>
+> Hi Steven,
+>
+> How should we proceed from here? We are already at 7.4-rc6. Shall
+> we add this to linux-next soon?
 
-On Tue, 01 Dec 2026 01:52:06 +0000 Eric Curtin wrote:
+Hi Steven and Masami,
 
-> Define the pattern with DEFINE_GLOBAL_PAGE_SIZE_VAR(), which keeps the
-> plain initialiser for a fixed page size and otherwise fills it in once
-> the page size is known at boot.
-
-The DAMON change looks good to me.
-
-Reviewed-by: Aveline Noir <jm5905938@gmail.com>
+Could you please share your thoughts on the plan for this work? If we
+decide to delay the set, maybe we should land some of these
+s/inline/__always_inline/ changes soon?
 
 Thanks,
-Aveline Noir
+Song

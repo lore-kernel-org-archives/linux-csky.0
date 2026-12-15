@@ -1,55 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=128.30.2.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797295896;
-	b=sv4FdoSx2Cz/jWLBCFy2G6iEk/1Y3Gkg9k+u8Etyli9JMBE0NoC69Z4DTYc3xpQJCqCJ
-	 XFlmPOEVikN1/caR3uXCcL16iw6UiHoo6PoHjdupwIymREOFr4wXpCd7NYC01/tXRJihD
-	 5K5fuizpUlQdqlPFOQOz3nhIUdh9x7gU8Iuik0K78nJZ0iQ3k+RNRcj3dSERiuwd76ZxW
-	 TN7Bb8r1k+wdxmTSIyvOn49TQbA5blHSjO73Ri9sbBf6fj1NQRBbCRJ3JWPCEaUdbTSdE
-	 HAMKUywuTtuh9VjwY/BDN1NT0Lb+39sHnApbDm1vxKgdi4kqvrgOoxTBQlK7U2NHrFQ==
+	t=1797331444;
+	b=qE3HhAonAm/XvBaWF9jHN9kOPrXS5tLc2rRfgFuekg7dp4HfhZQY2CKUaMA8EIYcCjeL
+	 lTlG9NnoApkPEBqIvS7B6+kClEEyHt1Xj8AMeKc6Ss6JMoapSyZzhXndtoFrs6z3YmTAK
+	 7jMJnu1LDGpSUd4bzcN3V5hoM5yHcBhfew5m93rZrl2GgcU9sf0thWQPLl9jO9dMaFD3s
+	 ouF4AyVFbAwMtlAsnej6gmeMb/Sz6Ynl6t70VCmw/oaE+MKHF9iz+cztsOVNftHftTS4h
+	 VPCqD0K7QzipCOPSXuVyH5N37dp27HXLgyV/9joFLRjVa9SzyN01yyawnjZaBcRbMgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797295896;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Q82/pRq4NGHLxDTZAweU40boP4sw/UK/oZ3iuVuUMlI=;
-	b=e3DxgeM0JCQD0kjeBcoAfQCETPfn7Lu+AWjF9KajhQrHRgnlFlcPhtPZ4QiChDXFMQQg
-	 +qNbWkb4fL3cDACb23qgMfrW7o2cSzRBmiy5JJYgWF1G1N/+sG3wcEac8Puf4EDiPU9nu
-	 +U0mF3yNiIozhUMLrVRcLnV+08tI9yjmg2LS+oDnglTvNZroeXktlCcCADUH18iXDYq5U
-	 AilKbvcxlwOUrV8avDua2C3YXgvkQIkDxlutfXxyI27YfA8LWEzv1orR/vJpl68sdcFs+
-	 81N+mHktSAEox66FRlibAzo6L5MwCucI2A3nFiU6xSCnLLmtIVYKTREvQkyeFUnbIRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797331444;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=M+oe9aN4f/DOZgcyENj9Blc5mmv14Ggp/dNploSwhco=;
+	b=2gI0Y+qA+ZwhL+TAeG70ghpQVT8m5XnOoGyWHYGro7KVT5sVQBZq5Ty5sKj1a+kxgvGO
+	 SMqbDcGZ9wYZCZZM34zmQ/Kl11fuyHPoeqCjpVARkIVdxrcj6dGxU3w8jvmMnLG7Qvh25
+	 qb0ufXRStuDzv+DcyB5PFzXY92oINvxdgNwyKcwtza9VTwL8rOQcuf1kITPNf5wkHlcUv
+	 E0Ya0IlW7Sfi6F4QaZVYf3/3I/g3jWiy95AhptXJ1kDgnunUk84tILFm4ccnl84IU5HB8
+	 +D3hnnD2rAj1Txike74ol0DQqZOhcq0VTfYMRIlMh5ifmIkg1xgZnyqZbEylztU4gEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JF/iakXs";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=csail.mit.edu;
+	spf=pass smtp.mailfrom=csail.mit.edu;
+	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=UBBkU4ju;
+	arc=none smtp.remote-ip=128.30.2.78
+Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFC99606A32F
-	for <linux-csky@vger.kernel.org>; Tue, 15 Dec 2026 00:51:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0D4B606A68F;
+	Tue, 15 Dec 2026 10:44:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0D4B606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csail.mit.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csail.mit.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JF/iakXs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EE1A1F01569
-	for <linux-csky@vger.kernel.org>; Tue, 15 Dec 2026 00:51:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797295896;
-	bh=Q82/pRq4NGHLxDTZAweU40boP4sw/UK/oZ3iuVuUMlI=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=JF/iakXsNqK5ON0UIl8lUXq7AoAkKE9g7CDs8DudGWZzKctTIUqKsgcrBx2ZU2lt+
-	 RFRRuOWP0MdfZ++QaGrv+jO/X6Te4ijBZ9xOFCeq79D4kJdbtR6so7NdNmdR2ZSU/l
-	 Sy6VpAMKbur3AdGete219XTkQHdUEjMbnTwurhgZ7THobUPT4IOrLujwBEM7j6+hcL
-	 /RDe6rSpaV9QyJU3hMs4C0ew9MrTre3m49G/tjDG+ESC36ggcPVD+HQzmevcThDmMq
-	 B/Wt0RjQNbm0slJT0nFjOBleTu2M8zW1wNj1BWBIJ/Duupriz8+D0G+w4rUMXEI3Hc
-	 DNSgQoNF9LZIg==
-Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-93f20c3aaa5so18557585a.2
-        for <linux-csky@vger.kernel.org>; Mon, 14 Dec 2026 16:51:36 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGLApchuQ85ZQQ8DtliFUVVsCZOeINtCbbeqrqA9zZ/o8Ie3M+OEN5orRBENmb6Brw0XVHl2Fz9jBfL@vger.kernel.org
-X-Gm-Message-State: APuU4Z/DTnYRJDmCDsihBlsaVxX0p48QMlLOUAGWV8pSwVbv1GIc+eKW
-	ToWr93UVXGZu81oCQ0P/og/CIGaHywh/0CmEjeAWkI8kNoXEvCM+XKHFe0E7plHVp/KHFyuQq1O
-	0IqD+T0S4a+339B+aIfX7VW0FzGFDn2A=
-X-Received: by 2002:a05:620a:f04:b0:94a:73ca:671f with SMTP id
- af79cd13be357-94cae950cb8mr106202485a.38.1797295895525; Mon, 14 Dec 2026
- 16:51:35 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=UBBkU4ju
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=outgoing.csail.mit.edu; s=test20231205; h=In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Sender:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Id:List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=M+oe9aN4f/DOZgcyENj9Blc5mmv14Ggp/dNploSwhco=; t=1797331443;
+	x=1798195443; b=UBBkU4juXEsplplhPqvWeFg8PRFnqIyU7wtG3oLqsamKPf7D7VlRYpNPaeBvW
+	SvjI0/6w1pAmf7LkRvpZCBFFI/5v2/6nwEM6HVYqa08ehrfZv22IVudfJxpQ2LC9c7pESlNlqzhn/
+	oDQyKxh6g2EyOxtaxNCNP/IUuEjtQtF0Uo18+d+6d+vyPHvcD2PrLPMKce0NPcalchlCtaQCXDuXF
+	8mxF66KupRS4hz9ROL1nlWcGYDAFdo4Bj4yiquuaMzU+8Vxg/N/Q73IckkodTJq3B+dG1/G8h+HoH
+	842koUY6C68ENiphV9FoaTlRNGrx0Xf6AUCvbySXtbd5hBCDsg==;
+Received: from [167.220.238.95] (helo=csail.mit.edu)
+	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.95)
+	(envelope-from <srivatsa@csail.mit.edu>)
+	id 1xdPzk-009B4m-9W;
+	Tue, 15 Dec 2026 05:42:56 -0500
+Date: Tue, 15 Dec 2026 16:12:33 +0530
+From: "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>
+To: Anup Patel <anup@brainfault.org>
+Cc: Jassi Brar <jassisinghbrar@gmail.com>,
+	Michal Simek <michal.simek@amd.com>,
+	Saeed Nowshadi <saeed.nowshadi@amd.com>,
+	Tanmay Shah <tanmay.shah@amd.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
+	Anup Patel <apatel@ventanamicro.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	Caleb James DeLisle <cjd@cjdns.fr>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Herve Codina <herve.codina@bootlin.com>,
+	Chris Packham <chris.packham@alliedtelesis.co.nz>,
+	Markus Stockhausen <markus.stockhausen@gmx.de>,
+	Sander Vanheule <sander@svanheule.net>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Ulf Hansson <ulfh@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Christian Loehle <christian.loehle@arm.com>,
+	Atish Patra <atishp@rivosinc.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Mike Leach <mike.leach@arm.com>,
+	James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>,
+	=?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@rivosinc.com>,
+	Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Jens Wiklander <jenswi@kernel.org>,
+	Sumit Garg <sumit.garg@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Zqiang <qiang.zhang@windriver.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Guo Ren <guoren@kernel.org>, Mao Han <han_mao@c-sky.com>,
+	Mete Durlu <meted@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Palmer Dabbelt <palmer@rivosinc.com>,
+	linux-riscv@lists.infradead.org, linux-mips@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
+	coresight@lists.linaro.org, linux-leds@vger.kernel.org,
+	op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
+	linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
+	Prasanna Kumar T S M <ptsm@linux.microsoft.com>,
+	Saurabh Sengar <ssengar@linux.microsoft.com>,
+	Thara Gopinath <tgopinath@linux.microsoft.com>
+Subject: Re: [PATCH v2 09/15] irqchip/riscv-aplic, hotplug: Update name &
+ callbacks to match their hotplug states
+Message-ID: <ayEZmfiNgTo7Fw7Z@csail.mit.edu>
+References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
+ <20261208-fix-cpuhp-state-names-v2-9-c358f263e6de@csail.mit.edu>
+ <CAAhSdy3gnV=k0Q62r7cN-r32pkyZHujt-wMXyXH5pHkCnsFh+A@mail.gmail.com>
 X-Mailing-List: linux-csky@vger.kernel.org
 List-Id: <linux-csky.vger.kernel.org>
 List-Post: <mailto:linux-csky@vger.kernel.org>
@@ -59,85 +132,128 @@ List-Unsubscribe: <mailto:linux-csky+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-csky+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208212023.2149318-1-song@kernel.org> <CAPhsuW6FLmAtYBzUWWJ71UeqPR1wn4jHF88cUOvPisU++74GzA@mail.gmail.com>
- <CAPhsuW6G_AH7ShP5Q+M9p=-9vHAU0pTSkVOM4rv02sXVbDo8uQ@mail.gmail.com> <20261214152708.56270e66@gandalf.local.home>
-In-Reply-To: <20261214152708.56270e66@gandalf.local.home>
-From: Song Liu <song@kernel.org>
-Date: Mon, 14 Dec 2026 16:51:24 -0800
-X-Gmail-Original-Message-ID: <CAPhsuW67tGOAQQn1M4_rrOFW-g96Qo+Skigo_PMg5sLmaRDp4Q@mail.gmail.com>
-X-Gm-Features: Aa3M54rXRvxKqTK49oF27tMHIieTKEgGc6g5_1XsZSw7plf6g0nL-IpKR9xcWAQ
-Message-ID: <CAPhsuW67tGOAQQn1M4_rrOFW-g96Qo+Skigo_PMg5sLmaRDp4Q@mail.gmail.com>
-Subject: Re: [PATCH v4 00/31] Move notrace from inline to __always_inline
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	linux-arch@vger.kernel.org, live-patching@vger.kernel.org, 
-	mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org, 
-	ojeda@kernel.org, david.laight.linux@gmail.com, kernel-team@meta.com, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, x86@kernel.org, 
-	Juergen Gross <jgross@suse.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, bpf@vger.kernel.org, 
-	"Paul E. McKenney" <paulmck@kernel.org>, Frederic Weisbecker <frederic@kernel.org>, rcu@vger.kernel.org, 
-	Tejun Heo <tj@kernel.org>, Dennis Zhou <dennis@kernel.org>, Will Deacon <will@kernel.org>, 
-	Boqun Feng <boqun@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	linux-arm-kernel@lists.infradead.org, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
-	Nicholas Piggin <npiggin@gmail.com>, Christophe Leroy <chleroy@kernel.org>, linuxppc-dev@lists.ozlabs.org, 
-	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, loongarch@lists.linux.dev, 
-	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
-	linux-mips@vger.kernel.org, Yoshinori Sato <ysato@users.sourceforge.jp>, 
-	Rich Felker <dalias@libc.org>, John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, linux-sh@vger.kernel.org, 
-	Arnd Bergmann <arnd@arndb.de>, Guo Ren <guoren@kernel.org>, linux-csky@vger.kernel.org, 
-	Michal Simek <monstr@monstr.eu>, 
-	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, 
-	linux-parisc@vger.kernel.org, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, linux-riscv@lists.infradead.org, 
-	Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, 
-	David Hildenbrand <david@kernel.org>, linux-mm@kvack.org, Marc Zyngier <maz@kernel.org>, 
-	Anup Patel <anup@brainfault.org>, linux-pm@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAAhSdy3gnV=k0Q62r7cN-r32pkyZHujt-wMXyXH5pHkCnsFh+A@mail.gmail.com>
 
-Hi Steven,
+Hi Anup,
 
-On Mon, Dec 14, 2026 at 12:27=E2=80=AFPM Steven Rostedt <rostedt@goodmis.or=
-g> wrote:
->
-> On Mon, 14 Dec 2026 10:48:15 -0800
-> Song Liu <song@kernel.org> wrote:
->
-> > On Wed, Dec 9, 2026 at 11:24=E2=80=AFAM Song Liu <song@kernel.org> wrot=
-e:
-> > >
-> > > Hi Masami,
-> > >
-> > > Could you please review this version?
-> > >
-> > > Hi Steven,
-> > >
-> > > How should we proceed from here? We are already at 7.4-rc6. Shall
-> > > we add this to linux-next soon?
+On Wed, Dec 09, 2026 at 05:34:19PM +0530, Anup Patel wrote:
+> On Tue, Dec 8, 2026 at 2:02 PM Srivatsa S. Bhat (Microsoft)
+> <srivatsa@csail.mit.edu> wrote:
 > >
-> > Hi Steven and Masami,
+> > The APLIC direct-mode driver registers its CPU hotplug callbacks at
+> > CPUHP_AP_ONLINE_DYN, but labels the state "irqchip/riscv/aplic:starting".
+> > This is misleading because the 'starting' suffix denotes the earlier,
+> > interrupts-disabled STARTING section, and not the ONLINE section.
 > >
-> > Could you please share your thoughts on the plan for this work? If we
-> > decide to delay the set, maybe we should land some of these
-> > s/inline/__always_inline/ changes soon?
->
-> I would rather have each of the subsystem maintainers pull in their own
-> changes. I could take the ftrace ones now too.
->
-> If they do not and they have no objection, I could get this ready for aft=
-er
-> the merge window and make a release shortly after -rc1 or -rc2 comes out.
-> Then we can give the maintainers the rest of the release cycle to complai=
-n
-> about it.
+> > Rename it to "irqchip/riscv/aplic:online", following the naming
+> > convention documented in Documentation/core-api/cpu_hotplug.rst.
+> >
+> > Also, rename the registered CPU hotplug startup and teardown callbacks
+> > to match the states that they are associated with.
+> >
+> > No functional change intended, except for the update to the name string,
+> > which gets reflected in sysfs output and instrumentation.
+> >
+> > Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+> > Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
+> 
+> LGTM.
+> 
+> Reviewed-by: Anup Patel <anup@brainfault.org>
+> 
 
-Some patches (17, 19, etc.) in this set apply s/inline/__always_inline/ for=
- the
-tracing subsystem. Shall we apply them to 7.5?
+Thank you for the review! But Sashiko flagged a different issue (and truncated
+the CC list for some reason, which is why it didn't reach you and several others
+CC'ed in this patch).
 
-Thanks,
-Song
+The AI review pointed out that there is a real underlying ordering bug here that
+needs to be addressed, and one way to do that is to allocate a static STARTING
+hotplug state similar to how it is done in irq-sifive-plic.c
+(CPUHP_AP_IRQ_SIFIVE_PLIC_STARTING)
+
+Sashiko's review feedback is reproduced below for context:
+https://lore.kernel.org/all/sashiko-outbox-256005@kernel.org/
+
+====
+
+[Severity: High]
+Should this move the APLIC direct-mode hotplug registration to a static
+starting state instead of keeping CPUHP_AP_ONLINE_DYN?
+
+On CPU offline, CPUHP_AP_ONLINE_DYN teardown masks RV_IRQ_EXT via
+disable_percpu_irq() while the outgoing CPU is still online and targeted by
+wired APLIC interrupts.  External IRQs are not migrated off that CPU until
+CPUHP_TEARDOWN_CPU -> __cpu_disable() -> irq_migrate_all_off_this_cpu().
+
+Across all intervening online teardown states, wired APLIC interrupts routed
+to the outgoing CPU cannot be delivered, risking I/O stalls or CPU hotplug
+deadlocks.
+
+Symmetrically, on CPU online, smp_callin() marks the CPU online and
+CPUHP_AP_IRQ_AFFINITY_ONLINE restores managed affinities before
+CPUHP_AP_ONLINE_DYN unmasks RV_IRQ_EXT, allowing interrupts to be routed to
+a CPU that cannot yet receive them.
+
+Keeping CPUHP_AP_ONLINE_DYN also consumes a slot from the finite dynamic
+state pool.  Like irq-sifive-plic.c (CPUHP_AP_IRQ_SIFIVE_PLIC_STARTING),
+adding a static CPUHP_AP_IRQ_RISCV_APLIC_STARTING state would fix the
+hotplug ordering.
+
+====
+
+At a high-level this feedback makes sense to me, but I don't know enough about
+riscv/irq internals to critically evaluate the alleged bug and fix. Can you
+please take a look and suggest how to proceed?
+
+Thank you very much!
+
+Regards,
+Srivatsa
+
+> 
+> > ---
+> >  drivers/irqchip/irq-riscv-aplic-direct.c | 10 +++++-----
+> >  1 file changed, 5 insertions(+), 5 deletions(-)
+> >
+> > diff --git a/drivers/irqchip/irq-riscv-aplic-direct.c b/drivers/irqchip/irq-riscv-aplic-direct.c
+> > index bfd11a884316..2b58db452824 100644
+> > --- a/drivers/irqchip/irq-riscv-aplic-direct.c
+> > +++ b/drivers/irqchip/irq-riscv-aplic-direct.c
+> > @@ -181,7 +181,7 @@ void aplic_direct_restore_states(struct aplic_priv *priv)
+> >                 aplic_idc_set_delivery(per_cpu_ptr(&aplic_idcs, cpu), true);
+> >  }
+> >
+> > -static int aplic_direct_dying_cpu(unsigned int cpu)
+> > +static int aplic_direct_cpu_offline(unsigned int cpu)
+> >  {
+> >         if (aplic_direct_parent_irq)
+> >                 disable_percpu_irq(aplic_direct_parent_irq);
+> > @@ -189,7 +189,7 @@ static int aplic_direct_dying_cpu(unsigned int cpu)
+> >         return 0;
+> >  }
+> >
+> > -static int aplic_direct_starting_cpu(unsigned int cpu)
+> > +static int aplic_direct_cpu_online(unsigned int cpu)
+> >  {
+> >         if (aplic_direct_parent_irq) {
+> >                 enable_percpu_irq(aplic_direct_parent_irq,
+> > @@ -314,9 +314,9 @@ int aplic_direct_setup(struct device *dev, void __iomem *regs)
+> >                          * interrupt on all CPUs
+> >                          */
+> >                         cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
+> > -                                         "irqchip/riscv/aplic:starting",
+> > -                                         aplic_direct_starting_cpu,
+> > -                                         aplic_direct_dying_cpu);
+> > +                                         "irqchip/riscv/aplic:online",
+> > +                                         aplic_direct_cpu_online,
+> > +                                         aplic_direct_cpu_offline);
+> >                 }
+> >         }
+> >
+> >
+> > --
+> > 2.43.0
+> >
